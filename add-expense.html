@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Add Expense</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;900&display=swap" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .file-upload:hover {
+            background-color: #f0f9f5;
+            border-color: #46a080;
+        }
+        
+        .form-input:focus {
+            box-shadow: 0 0 0 2px rgba(1, 152, 99, 0.2);
+        }
+        
+        .btn-primary {
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #017d55;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            transition: all 0.2s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d4ebe2;
+        }
+        
+        .header {
+            border-bottom: 1px solid #e6f4ef;
+            background-color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-[#f8fcfa] min-h-screen" style="font-family: Manrope, 'Noto Sans', sans-serif;">
+    <!-- Header -->
+    <header class="header py-4 px-6 sm:px-10">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 flex items-center justify-center bg-[#019863] rounded-lg">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white">
+                        <path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z" fill="currentColor"></path>
+                    </svg>
+                </div>
+                <h2 class="text-xl font-bold text-[#0c1c17]">Evently</h2>
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="#" class="text-sm font-medium text-[#0c1c17] hover:text-[#019863] transition">Dashboard</a>
+                <a href="#" class="text-sm font-medium text-[#0c1c17] hover:text-[#019863] transition">Expenses</a>
+                <a href="#" class="text-sm font-medium text-[#0c1c17] hover:text-[#019863] transition">Reports</a>
+                <a href="#" class="text-sm font-medium text-[#0c1c17] hover:text-[#019863] transition">Settings</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button class="p-2 rounded-lg bg-[#e6f4ef] hover:bg-[#cde9df] transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" class="text-[#0c1c17]">
+                        <path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"></path>
+                    </svg>
+                </button>
+
+                <div class="w-10 h-10 rounded-full bg-cover bg-center" style="background-image: url('https://randomuser.me/api/portraits/women/65.jpg')"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-2xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+        <!-- Form Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-[#0c1c17]">Add a New Expense</h1>
+            <p class="text-[#46a080] mt-2">Track your expenses efficiently</p>
+        </div>
+
+        <!-- Expense Form -->
+        <form id="expenseForm" class="space-y-6">
+            <!-- Category -->
+            <div>
+                <label class="block text-[#0c1c17] text-base font-medium mb-2">Category</label>
+                <select id="categorySelect" onchange="handleCategoryChange(this)" class="w-full rounded-xl border border-[#cde9df] bg-[#f8fcfa] text-[#0c1c17] h-14 px-4 focus:outline-none focus:ring-2 focus:ring-[#019863] focus:border-transparent" required>
+                    <option value="">Select a category</option>
+                    <option value="bills">Bills</option>
+                    <option value="food">Food</option>
+                    <option value="travel">Travel</option>
+                    <option value="supplies">Supplies</option>
+                    <option value="other">Other</option>
+                </select>
+                <div id="otherCategoryInput" class="hidden mt-4">
+                    <label class="block text-[#0c1c17] text-base font-medium mb-2">Specify category</label>
+                    <input type="text" id="otherCategory" class="w-full rounded-xl border border-[#cde9df] bg-[#f8fcfa] text-[#0c1c17] h-14 px-4 focus:outline-none focus:ring-2 focus:ring-[#019863] focus:border-transparent" placeholder="Enter custom category">
+                </div>
+            </div>
+
+            <!-- Amount -->
+            <div>
+                <label class="block text-[#0c1c17] text-base font-medium mb-2">Amount</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-[#0c1c17]">$</span>
+                    <input type="number" id="amount" step="0.01" min="0" required class="w-full rounded-xl border border-[#cde9df] bg-[#f8fcfa] text-[#0c1c17] h-14 pl-8 pr-4 focus:outline-none focus:ring-2 focus:ring-[#019863] focus:border-transparent" placeholder="0.00">
+                </div>
+            </div>
+
+            <!-- Date -->
+            <div>
+                <label class="block text-[#0c1c17] text-base font-medium mb-2">Date</label>
+                <input type="date" id="expenseDate" required class="w-full rounded-xl border border-[#cde9df] bg-[#f8fcfa] text-[#0c1c17] h-14 px-4 focus:outline-none focus:ring-2 focus:ring-[#019863] focus:border-transparent">
+            </div>
+
+            <!-- Notes -->
+            <div>
+                <label class="block text-[#0c1c17] text-base font-medium mb-2">Notes</label>
+                <textarea id="notes" rows="3" class="w-full rounded-xl border border-[#cde9df] bg-[#f8fcfa] text-[#0c1c17] p-4 focus:outline-none focus:ring-2 focus:ring-[#019863] focus:border-transparent" placeholder="Add any additional notes"></textarea>
+            </div>
+
+            <!-- File Upload -->
+            <div>
+                <label class="block text-[#0c1c17] text-base font-medium mb-2">Receipt</label>
+                <div class="file-upload flex flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed border-[#cde9df] bg-[#f8fcfa] p-8 text-center transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-[#46a080]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                    <div>
+                        <p class="text-[#0c1c17] font-medium">Drag and drop your receipt here</p>
+                        <p class="text-[#46a080] text-sm mt-1">or browse files from your device</p>
+                    </div>
+                    <input type="file" id="receipt" accept="image/*,.pdf" class="hidden">
+                    <label for="receipt" class="btn-secondary cursor-pointer rounded-full px-6 py-2 bg-[#e6f4ef] text-[#0c1c17] font-medium">
+                        Select File
+                    </label>
+                    <p id="fileName" class="text-[#46a080] text-sm mt-2 hidden"></p>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex justify-end gap-4 pt-4">
+                <button type="button" class="btn-secondary rounded-full px-6 py-2 bg-[#e6f4ef] text-[#0c1c17] font-medium">
+                    Cancel
+                </button>
+                <button type="submit" class="btn-primary rounded-full px-6 py-2 bg-[#019863] text-white font-medium">
+                    Add Expense
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        // Handle category selection
+        function handleCategoryChange(select) {
+            const otherField = document.getElementById('otherCategoryInput');
+            if (select.value === 'other') {
+                otherField.classList.remove('hidden');
+                document.getElementById('otherCategory').setAttribute('required', 'required');
+            } else {
+                otherField.classList.add('hidden');
+                document.getElementById('otherCategory').removeAttribute('required');
+            }
+        }
+
+        // Handle file upload display
+        document.getElementById('receipt').addEventListener('change', function(e) {
+            const fileNameDisplay = document.getElementById('fileName');
+            if (this.files.length > 0) {
+                fileNameDisplay.textContent = this.files[0].name;
+                fileNameDisplay.classList.remove('hidden');
+            } else {
+                fileNameDisplay.classList.add('hidden');
+            }
+        });
+
+        // Drag and drop functionality
+        const fileUploadArea = document.querySelector('.file-upload');
+        const fileInput = document.getElementById('receipt');
+
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.add('border-[#46a080]', 'bg-[#f0f9f5]');
+        });
+
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.classList.remove('border-[#46a080]', 'bg-[#f0f9f5]');
+        });
+
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.remove('border-[#46a080]', 'bg-[#f0f9f5]');
+
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                const fileNameDisplay = document.getElementById('fileName');
+                fileNameDisplay.textContent = e.dataTransfer.files[0].name;
+                fileNameDisplay.classList.remove('hidden');
+            }
+        });
+
+        // Form submission
+        document.getElementById('expenseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const category = document.getElementById('categorySelect').value === 'other' ?
+                document.getElementById('otherCategory').value :
+                document.getElementById('categorySelect').value;
+            const amount = document.getElementById('amount').value;
+            const date = document.getElementById('expenseDate').value;
+            const notes = document.getElementById('notes').value;
+            const receipt = document.getElementById('receipt').files[0];
+
+            // Validate form
+            if (!category || !amount || !date) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // In a real app, you would send this data to the server
+            console.log({
+                category,
+                amount,
+                date,
+                notes,
+                receipt: receipt ? receipt.name : 'No receipt'
+            });
+
+            // Show success message
+            alert('Expense added successfully!');
+
+            // Reset form
+            this.reset();
+            document.getElementById('fileName').classList.add('hidden');
+            document.getElementById('otherCategoryInput').classList.add('hidden');
+        });
+
+        // Set default date to today
+        document.getElementById('expenseDate').valueAsDate = new Date();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+<html>
+
+<head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link rel="stylesheet" as="style" onload="this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" />
+    <title>VenueHub - Financial Dashboard</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #f8fcfa 0%, #e6f4ef 100%);
+        }
+        
+        .chart-container {
+            min-height: 200px;
+        }
+        
+        .progress-bar {
+            transition: width 0.6s ease;
+        }
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen flex flex-col" style='font-family: Manrope, "Noto Sans", sans-serif;'>
+    <div class="flex flex-col flex-1">
+        <!-- Header -->
+        <header class="bg-white shadow-sm py-3 px-6 border-b border-[#e6f4ef]">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 flex items-center justify-center bg-[#019863] rounded-lg">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white">
+                            <path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z" fill="currentColor"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-[#0c1c17]">VenueHub</h2>
+                </div>
+
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-sm font-medium text-[#0c1c17] hover:text-[#019863] transition">Dashboard</a>
+                    <a href="#" class="text-sm font-medium text-[#0c1c17] hover:text-[#019863] transition">Bookings</a>
+                    <a href="#" class="text-sm font-medium text-[#0c1c17] hover:text-[#019863] transition">Calendar</a>
+                    <a href="#" class="text-sm font-medium text-[#0c1c17] hover:text-[#019863] transition">Analytics</a>
+                    <a href="#" class="text-sm font-medium text-[#0c1c17] hover:text-[#019863] transition">Finances</a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 rounded-lg bg-[#e6f4ef] hover:bg-[#cde9df] transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" class="text-[#0c1c17]">
+                            <path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"></path>
+                        </svg>
+                    </button>
+
+                    <div class="w-10 h-10 rounded-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCa2Jfbimxqe1bRFtupBbgzEaCbmMOEzpQp6SJcWM9pi5Y1GVVmJWX_V686bR29RNpi9b6YULZotkCLpFTRHwl8N1xAmZgndKvGBHfhCxlHHyCAmY-kuUnROuFaaCRCdvWIFiXr4u27Mk0RZlyCJQfDQfsSARQPTT-h3_NyQZsrhxiMaf7yWEJD4FpvqXHjfqm7_Xe1x-Sm2I5NF57c-K68vl5Z3ue669-mRm_odr2BOBbdLcZlqwdAWuBPbfgTVvubcUzOQmMqcOIS')"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <!-- Page Header -->
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-[#0c1c17]">Financial Overview</h1>
+                    <p class="text-[#46a080] mt-2">Track your financial performance and identify key trends.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="text-lg font-medium text-[#0c1c17] mb-1">Revenue</h3>
+                        <div class="flex items-baseline space-x-2">
+                            <p class="text-2xl font-bold text-[#0c1c17]">$25,000</p>
+                            <span class="text-sm font-medium text-[#07882e]">+15%</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="text-lg font-medium text-[#0c1c17] mb-1">Expenses</h3>
+                        <div class="flex items-baseline space-x-2">
+                            <p class="text-2xl font-bold text-[#0c1c17]">$12,500</p>
+                            <span class="text-sm font-medium text-[#07882e]">+5%</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="text-lg font-medium text-[#0c1c17] mb-1">Profit</h3>
+                        <div class="flex items-baseline space-x-2">
+                            <p class="text-2xl font-bold text-[#0c1c17]">$12,500</p>
+                            <span class="text-sm font-medium text-[#07882e]">+25%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Monthly Spending Chart -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-bold text-[#0c1c17]">Monthly Spending</h2>
+                            <div class="flex items-baseline space-x-2">
+                                <p class="text-2xl font-bold text-[#0c1c17]">$12,500</p>
+                                <span class="text-sm font-medium text-[#07882e]">+5%</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <svg width="100%" height="150" viewBox="0 0 478 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25V149H326.769H0V109Z" fill="url(#paint0_linear)"></path>
+                                <path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25" stroke="#46a080" stroke-width="3" stroke-linecap="round"></path>
+                                <defs>
+                                    <linearGradient id="paint0_linear" x1="236" y1="1" x2="236" y2="149" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#e6f4ef"></stop>
+                                        <stop offset="1" stop-color="#e6f4ef" stop-opacity="0"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+
+                            <div class="flex justify-between mt-4">
+                                <span class="text-xs font-medium text-[#46a080]">Jan</span>
+                                <span class="text-xs font-medium text-[#46a080]">Feb</span>
+                                <span class="text-xs font-medium text-[#46a080]">Mar</span>
+                                <span class="text-xs font-medium text-[#46a080]">Apr</span>
+                                <span class="text-xs font-medium text-[#46a080]">May</span>
+                                <span class="text-xs font-medium text-[#46a080]">Jun</span>
+                                <span class="text-xs font-medium text-[#46a080]">Jul</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expense Categories -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-bold text-[#0c1c17]">Expense Categories</h2>
+                            <div class="flex items-baseline space-x-2">
+                                <p class="text-2xl font-bold text-[#0c1c17]">$5,000</p>
+                                <span class="text-sm font-medium text-[#07882e]">+10%</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="space-y-1">
+                                <div class="flex justify-between">
+                                    <span class="text-sm font-medium text-[#46a080]">Rent</span>
+                                    <span class="text-sm font-medium text-[#0c1c17]">50%</span>
+                                </div>
+                                <div class="w-full bg-[#e6f4ef] rounded-full h-2">
+                                    <div class="bg-[#46a080] h-2 rounded-full" style="width: 50%"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex justify-between">
+                                    <span class="text-sm font-medium text-[#46a080]">Utilities</span>
+                                    <span class="text-sm font-medium text-[#0c1c17]">20%</span>
+                                </div>
+                                <div class="w-full bg-[#e6f4ef] rounded-full h-2">
+                                    <div class="bg-[#46a080] h-2 rounded-full" style="width: 20%"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex justify-between">
+                                    <span class="text-sm font-medium text-[#46a080]">Marketing</span>
+                                    <span class="text-sm font-medium text-[#0c1c17]">70%</span>
+                                </div>
+                                <div class="w-full bg-[#e6f4ef] rounded-full h-2">
+                                    <div class="bg-[#46a080] h-2 rounded-full" style="width: 70%"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex justify-between">
+                                    <span class="text-sm font-medium text-[#46a080]">Staffing</span>
+                                    <span class="text-sm font-medium text-[#0c1c17]">60%</span>
+                                </div>
+                                <div class="w-full bg-[#e6f4ef] rounded-full h-2">
+                                    <div class="bg-[#46a080] h-2 rounded-full" style="width: 60%"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex justify-between">
+                                    <span class="text-sm font-medium text-[#46a080]">Supplies</span>
+                                    <span class="text-sm font-medium text-[#0c1c17]">90%</span>
+                                </div>
+                                <div class="w-full bg-[#e6f4ef] rounded-full h-2">
+                                    <div class="bg-[#46a080] h-2 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

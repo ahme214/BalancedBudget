@@ -1,0 +1,226 @@
+<html>
+
+<head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link rel="stylesheet" as="style" onload="this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" />
+
+    <title>Evently - Notifications</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .sidebar-item:hover {
+            background-color: #e6f4ef;
+            border-radius: 9999px;
+            transition: all 0.2s ease;
+        }
+        
+        .notification-item:hover {
+            background-color: #f0f9f5;
+            transition: all 0.2s ease;
+        }
+        
+        .checkbox-custom:checked {
+            background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+        }
+    </style>
+</head>
+
+<body>
+    <div class="relative flex size-full min-h-screen flex-col bg-[#f8fcfa] group/design-root overflow-x-hidden" style="font-family: Manrope, &quot;Noto Sans&quot;, sans-serif;">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="gap-1 px-6 flex flex-1 justify-center py-5">
+                <!-- Sidebar -->
+                <div class="layout-content-container flex flex-col w-80">
+                    <div class="flex h-full min-h-[700px] flex-col justify-between bg-[#f8fcfa] p-4">
+                        <div class="flex flex-col gap-4">
+                            <h1 class="text-[#0c1c17] text-xl font-bold leading-normal">Evently</h1>
+                            <div class="flex flex-col gap-1">
+                                <a href="#" class="sidebar-item flex items-center gap-3 px-3 py-2">
+                                    <div class="text-[#0c1c17]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                            <path d="M218.83,103.77l-80-75.48a1.14,1.14,0,0,1-.11-.11,16,16,0,0,0-21.53,0l-.11.11L37.17,103.77A16,16,0,0,0,32,115.55V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V160h32v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V115.55A16,16,0,0,0,218.83,103.77ZM208,208H160V160a16,16,0,0,0-16-16H112a16,16,0,0,0-16,16v48H48V115.55l.11-.1L128,40l79.9,75.43.11.1Z"></path>
+                                        </svg>
+                                    </div>
+                                    <p class="text-[#0c1c17] text-sm font-medium leading-normal">Dashboard</p>
+                                </a>
+                                <a href="#" class="sidebar-item flex items-center gap-3 px-3 py-2">
+                                    <div class="text-[#0c1c17]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                            <path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-96-88v64a8,8,0,0,1-16,0V132.94l-4.42,2.22a8,8,0,0,1-7.16-14.32l16-8A8,8,0,0,1,112,120Zm59.16,30.45L152,176h16a8,8,0,0,1,0,16H136a8,8,0,0,1-6.4-12.8l28.78-38.37A8,8,0,1,0,145.07,132a8,8,0,1,1-13.85-8A24,24,0,0,1,176,136,23.76,23.76,0,0,1,171.16,150.45Z"></path>
+                                        </svg>
+                                    </div>
+                                    <p class="text-[#0c1c17] text-sm font-medium leading-normal">Events</p>
+                                </a>
+                                <a href="#" class="sidebar-item flex items-center gap-3 px-3 py-2">
+                                    <div class="text-[#0c1c17]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                            <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM224,48V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM208,208V48H48V208H208Z"></path>
+                                        </svg>
+                                    </div>
+                                    <p class="text-[#0c1c17] text-sm font-medium leading-normal">Tasks</p>
+                                </a>
+                                <a href="#" class="sidebar-item flex items-center gap-3 px-3 py-2">
+                                    <div class="text-[#0c1c17]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                            <path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"></path>
+                                        </svg>
+                                    </div>
+                                    <p class="text-[#0c1c17] text-sm font-medium leading-normal">Contacts</p>
+                                </a>
+                                <a href="#" class="sidebar-item flex items-center gap-3 px-3 py-2 rounded-full bg-[#e6f4ef]">
+                                    <div class="text-[#0c1c17]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                            <path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216Z"></path>
+                                        </svg>
+                                    </div>
+                                    <p class="text-[#0c1c17] text-sm font-medium leading-normal">Notifications</p>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-cover bg-center" style="background-image: url('https://randomuser.me/api/portraits/women/65.jpg')"></div>
+                                <div>
+                                    <p class="text-[#0c1c17] text-sm font-medium leading-normal">Olivia Wilson</p>
+                                    <p class="text-[#46a080] text-xs font-normal leading-normal">Event Manager</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+                    <div class="flex flex-wrap justify-between gap-3 p-4">
+                        <p class="text-[#0c1c17] tracking-light text-[32px] font-bold leading-tight min-w-72">Notifications</p>
+                        <button id="markAllRead" class="text-[#019863] text-sm font-medium hover:underline">Mark all as read</button>
+                    </div>
+
+                    <h3 class="text-[#0c1c17] text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Recent</h3>
+
+                    <!-- Notification Items -->
+                    <div class="notification-item flex items-center gap-4 bg-[#f8fcfa] px-4 min-h-[72px] py-2 border-b border-[#e6f4ef] cursor-pointer">
+                        <div class="text-[#0c1c17] flex items-center justify-center rounded-lg bg-[#e6f4ef] shrink-0 size-12">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col justify-center flex-1">
+                            <div class="flex justify-between items-center">
+                                <p class="text-[#0c1c17] text-base font-medium leading-normal">Budget Alert</p>
+                                <span class="text-[#46a080] text-xs">10 min ago</span>
+                            </div>
+                            <p class="text-[#46a080] text-sm font-normal leading-normal line-clamp-2">Budget exceeded for 'Summer Gala' by $500</p>
+                        </div>
+                    </div>
+
+                    <div class="notification-item flex items-center gap-4 bg-[#f8fcfa] px-4 min-h-[72px] py-2 border-b border-[#e6f4ef] cursor-pointer">
+                        <div class="text-[#0c1c17] flex items-center justify-center rounded-lg bg-[#e6f4ef] shrink-0 size-12">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M256,136a8,8,0,0,1-8,8H232v16a8,8,0,0,1-16,0V144H200a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,256,136Zm-57.87,58.85a8,8,0,0,1-12.26,10.3C165.75,181.19,138.09,168,108,168s-57.75,13.19-77.87,37.15a8,8,0,0,1-12.25-10.3c14.94-17.78,33.52-30.41,54.17-37.17a68,68,0,1,1,71.9,0C164.6,164.44,183.18,177.07,198.13,194.85ZM108,152a52,52,0,1,0-52-52A52.06,52.06,0,0,0,108,152Z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col justify-center flex-1">
+                            <div class="flex justify-between items-center">
+                                <p class="text-[#0c1c17] text-base font-medium leading-normal">New Entry</p>
+                                <span class="text-[#46a080] text-xs">1 hour ago</span>
+                            </div>
+                            <p class="text-[#46a080] text-sm font-normal leading-normal line-clamp-2">New contact 'Sarah Johnson' added to 'Tech Conference'</p>
+                        </div>
+                    </div>
+
+                    <div class="notification-item flex items-center gap-4 bg-[#f8fcfa] px-4 min-h-[72px] py-2 border-b border-[#e6f4ef] cursor-pointer">
+                        <div class="text-[#0c1c17] flex items-center justify-center rounded-lg bg-[#e6f4ef] shrink-0 size-12">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col justify-center flex-1">
+                            <div class="flex justify-between items-center">
+                                <p class="text-[#0c1c17] text-base font-medium leading-normal">Deletion</p>
+                                <span class="text-[#46a080] text-xs">2 hours ago</span>
+                            </div>
+                            <p class="text-[#46a080] text-sm font-normal leading-normal line-clamp-2">Task 'Venue Setup' deleted from 'Charity Auction'</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-[#0c1c17] text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Preferences</h3>
+
+                    <div class="px-4">
+                        <label class="flex gap-x-3 py-3 flex-row items-center">
+                            <input type="checkbox" class="checkbox-custom h-5 w-5 rounded border-[#cde9df] border-2 bg-transparent text-[#019863] focus:ring-0 focus:ring-offset-0 focus:border-[#cde9df] focus:outline-none" checked>
+                            <p class="text-[#0c1c17] text-base font-normal leading-normal">Receive budget alerts</p>
+                        </label>
+                        <label class="flex gap-x-3 py-3 flex-row items-center">
+                            <input type="checkbox" class="checkbox-custom h-5 w-5 rounded border-[#cde9df] border-2 bg-transparent text-[#019863] focus:ring-0 focus:ring-offset-0 focus:border-[#cde9df] focus:outline-none" checked>
+                            <p class="text-[#0c1c17] text-base font-normal leading-normal">Receive new entry notifications</p>
+                        </label>
+                        <label class="flex gap-x-3 py-3 flex-row items-center">
+                            <input type="checkbox" class="checkbox-custom h-5 w-5 rounded border-[#cde9df] border-2 bg-transparent text-[#019863] focus:ring-0 focus:ring-offset-0 focus:border-[#cde9df] focus:outline-none" checked>
+                            <p class="text-[#0c1c17] text-base font-normal leading-normal">Receive deletion notifications</p>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mark all as read button
+            const markAllReadBtn = document.getElementById('markAllRead');
+            const notificationItems = document.querySelectorAll('.notification-item');
+
+            markAllReadBtn.addEventListener('click', function() {
+                notificationItems.forEach(item => {
+                    item.style.opacity = '0.7';
+                });
+                this.textContent = 'All marked as read';
+                this.style.color = '#46a080';
+                this.style.cursor = 'default';
+                this.removeEventListener('click', arguments.callee);
+            });
+
+            // Notification item click handler
+            notificationItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.style.opacity = '0.7';
+                    this.style.backgroundColor = '#f8fcfa';
+                });
+            });
+
+            // Checkbox toggle effect
+            const checkboxes = document.querySelectorAll('.checkbox-custom');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const label = this.nextElementSibling;
+                    if (this.checked) {
+                        label.style.color = '#0c1c17';
+                    } else {
+                        label.style.color = '#46a080';
+                    }
+                });
+            });
+
+            // Sidebar item hover effect
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            sidebarItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('bg-[#e6f4ef]')) {
+                        this.style.backgroundColor = '#e6f4ef';
+                        this.style.borderRadius = '9999px';
+                    }
+                });
+                item.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('bg-[#e6f4ef]')) {
+                        this.style.backgroundColor = '';
+                        this.style.borderRadius = '';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

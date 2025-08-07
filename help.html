@@ -1,0 +1,481 @@
+<html>
+
+<head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link rel="stylesheet" as="style" onload="this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" />
+
+    <title>EventSpace - Support</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        /* Animation for FAQ items */
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            background-color: #f0f9f5;
+        }
+        
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-content.show {
+            max-height: 500px;
+        }
+        /* Tab animation */
+        
+        .tab-active {
+            color: #0c1c17;
+            border-bottom-color: #019863;
+        }
+        /* Video play button */
+        
+        .video-play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .video-play-button:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        /* Modal styling */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        .modal-content {
+            background-color: #f8fcfa;
+            margin: 5% auto;
+            padding: 20px;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 12px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #0c1c17;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="relative flex size-full min-h-screen flex-col bg-[#f8fcfa] group/design-root overflow-x-hidden" style='font-family: Manrope, "Noto Sans", sans-serif;'>
+        <div class="layout-container flex h-full grow flex-col">
+            <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e6f4ef] px-10 py-3">
+                <div class="flex items-center gap-4 text-[#0c1c17]">
+                    <div class="size-4">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M39.5563 34.1455V13.8546C39.5563 15.708 36.8773 17.3437 32.7927 18.3189C30.2914 18.916 27.263 19.2655 24 19.2655C20.737 19.2655 17.7086 18.916 15.2073 18.3189C11.1227 17.3437 8.44365 15.708 8.44365 13.8546V34.1455C8.44365 35.9988 11.1227 37.6346 15.2073 38.6098C17.7086 39.2069 20.737 39.5564 24 39.5564C27.263 39.5564 30.2914 39.2069 32.7927 38.6098C36.8773 37.6346 39.5563 35.9988 39.5563 34.1455Z"
+                  fill="currentColor"
+                ></path>
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M10.4485 13.8519C10.4749 13.9271 10.6203 14.246 11.379 14.7361C12.298 15.3298 13.7492 15.9145 15.6717 16.3735C18.0007 16.9296 20.8712 17.2655 24 17.2655C27.1288 17.2655 29.9993 16.9296 32.3283 16.3735C34.2508 15.9145 35.702 15.3298 36.621 14.7361C37.3796 14.246 37.5251 13.9271 37.5515 13.8519C37.5287 13.7876 37.4333 13.5973 37.0635 13.2931C36.5266 12.8516 35.6288 12.3647 34.343 11.9175C31.79 11.0295 28.1333 10.4437 24 10.4437C19.8667 10.4437 16.2099 11.0295 13.657 11.9175C12.3712 12.3647 11.4734 12.8516 10.9365 13.2931C10.5667 13.5973 10.4713 13.7876 10.4485 13.8519ZM37.5563 18.7877C36.3176 19.3925 34.8502 19.8839 33.2571 20.2642C30.5836 20.9025 27.3973 21.2655 24 21.2655C20.6027 21.2655 17.4164 20.9025 14.7429 20.2642C13.1498 19.8839 11.6824 19.3925 10.4436 18.7877V34.1275C10.4515 34.1545 10.5427 34.4867 11.379 35.027C12.298 35.6207 13.7492 36.2054 15.6717 36.6644C18.0007 37.2205 20.8712 37.5564 24 37.5564C27.1288 37.5564 29.9993 37.2205 32.3283 36.6644C34.2508 36.2054 35.702 35.6207 36.621 35.027C37.4573 34.4867 37.5485 34.1546 37.5563 34.1275V18.7877ZM41.5563 13.8546V34.1455C41.5563 36.1078 40.158 37.5042 38.7915 38.3869C37.3498 39.3182 35.4192 40.0389 33.2571 40.5551C30.5836 41.1934 27.3973 41.5564 24 41.5564C20.6027 41.5564 17.4164 41.1934 14.7429 40.5551C12.5808 40.0389 10.6502 39.3182 9.20848 38.3869C7.84205 37.5042 6.44365 36.1078 6.44365 34.1455L6.44365 13.8546C6.44365 12.2684 7.37223 11.0454 8.39581 10.2036C9.43325 9.3505 10.8137 8.67141 12.343 8.13948C15.4203 7.06909 19.5418 6.44366 24 6.44366C28.4582 6.44366 32.5797 7.06909 35.657 8.13948C37.1863 8.67141 38.5667 9.3505 39.6042 10.2036C40.6278 11.0454 41.5563 12.2684 41.5563 13.8546Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+                    </div>
+                    <h2 class="text-[#0c1c17] text-lg font-bold leading-tight tracking-[-0.015em]">EventSpace</h2>
+                </div>
+                <div class="flex flex-1 justify-end gap-8">
+                    <div class="flex items-center gap-9">
+                        <a class="text-[#0c1c17] text-sm font-medium leading-normal" href="#">Dashboard</a>
+                        <a class="text-[#0c1c17] text-sm font-medium leading-normal" href="#">Events</a>
+                        <a class="text-[#0c1c17] text-sm font-medium leading-normal" href="#">Bookings</a>
+                        <a class="text-[#0c1c17] text-sm font-medium leading-normal" href="#">Analytics</a>
+                        <a class="text-[#0c1c17] text-sm font-medium leading-normal" href="#">Support</a>
+                    </div>
+                    <button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 bg-[#e6f4ef] text-[#0c1c17] gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+              <div class="text-[#0c1c17]" data-icon="Bell" data-size="20px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                  <path
+                    d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"
+                  ></path>
+                </svg>
+              </div>
+            </button>
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBpYuo4FIYFf3oZs2qsiuAHYfq2u34lAX5duSfywctc9beGR47T3qp2RqTtINLgMczezAxCzCLKSiC1Y4NxxMZRy1Xi_Xf6L6NusX7QVzSQtQhHK1O3wwhtzeSrdw1UZKD_h5DPuiTgBGQ_FohsnqSXfwIa5e5M1CqrkByCnWFPF2NkA2ygKz9DaoaBke1QnemZJS32GzU1nr3R8PQzlWD8nDydtFzxtT1A7t7r1lO5sDjqJhYEMpRgjhvOcXY5fwTpJKoCOoETGvcS");'></div>
+                </div>
+            </header>
+            <div class="px-40 flex flex-1 justify-center py-5">
+                <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+                    <div class="flex flex-wrap justify-between gap-3 p-4">
+                        <p class="text-[#0c1c17] tracking-light text-[32px] font-bold leading-tight min-w-72">Support</p>
+                        <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-4 bg-[#e6f4ef] text-[#0c1c17] text-sm font-medium leading-normal">
+                <span class="truncate">Contact Support</span>
+              </button>
+                    </div>
+
+                    <!-- Tabs Navigation -->
+                    <div class="pb-3">
+                        <div class="flex border-b border-[#cde9df] px-4 gap-8">
+                            <a class="tab-link flex flex-col items-center justify-center border-b-[3px] border-b-[#019863] text-[#0c1c17] pb-[13px] pt-4" href="#" data-tab="registration">
+                                <p class="text-[#0c1c17] text-sm font-bold leading-normal tracking-[0.015em]">Registration</p>
+                            </a>
+                            <a class="tab-link flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#46a080] pb-[13px] pt-4" href="#" data-tab="expenses">
+                                <p class="text-[#46a080] text-sm font-bold leading-normal tracking-[0.015em]">Expenses</p>
+                            </a>
+                            <a class="tab-link flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#46a080] pb-[13px] pt-4" href="#" data-tab="reports">
+                                <p class="text-[#46a080] text-sm font-bold leading-normal tracking-[0.015em]">Reports</p>
+                            </a>
+                            <a class="tab-link flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#46a080] pb-[13px] pt-4" href="#" data-tab="general">
+                                <p class="text-[#46a080] text-sm font-bold leading-normal tracking-[0.015em]">General</p>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Section -->
+                    <h2 class="text-[#0c1c17] text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Frequently Asked Questions</h2>
+
+                    <!-- Registration FAQs -->
+                    <div class="tab-content" id="registration-tab">
+                        <div class="faq-item flex flex-col gap-4 bg-[#f8fcfa] px-4 py-3 border-b border-[#cde9df] cursor-pointer">
+                            <div class="flex items-center gap-4" onclick="toggleFAQ(this)">
+                                <div class="text-[#0c1c17] flex items-center justify-center rounded-lg bg-[#e6f4ef] shrink-0 size-12" data-icon="Question" data-size="24px" data-weight="regular">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex flex-col justify-center flex-1">
+                                    <p class="text-[#0c1c17] text-base font-medium leading-normal">How do I register my event space?</p>
+                                    <p class="text-[#46a080] text-sm font-normal leading-normal">Learn how to register your event space on our platform.</p>
+                                </div>
+                                <div class="text-[#46a080] transform transition-transform duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="faq-content pl-16 pr-4">
+                                <p class="text-[#0c1c17] text-sm pb-3">To register your event space:</p>
+                                <ol class="list-decimal pl-5 text-[#0c1c17] text-sm space-y-2">
+                                    <li>Go to the 'Events' section in your dashboard</li>
+                                    <li>Click on 'Register New Space'</li>
+                                    <li>Fill in all required details about your space</li>
+                                    <li>Upload photos and set your availability</li>
+                                    <li>Submit for verification (takes 1-2 business days)</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="faq-item flex flex-col gap-4 bg-[#f8fcfa] px-4 py-3 border-b border-[#cde9df] cursor-pointer">
+                            <div class="flex items-center gap-4" onclick="toggleFAQ(this)">
+                                <div class="text-[#0c1c17] flex items-center justify-center rounded-lg bg-[#e6f4ef] shrink-0 size-12" data-icon="Question" data-size="24px" data-weight="regular">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex flex-col justify-center flex-1">
+                                    <p class="text-[#0c1c17] text-base font-medium leading-normal">What documents do I need to register?</p>
+                                    <p class="text-[#46a080] text-sm font-normal leading-normal">Required documents for event space registration.</p>
+                                </div>
+                                <div class="text-[#46a080] transform transition-transform duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="faq-content pl-16 pr-4">
+                                <p class="text-[#0c1c17] text-sm pb-3">You'll need to provide:</p>
+                                <ul class="list-disc pl-5 text-[#0c1c17] text-sm space-y-2">
+                                    <li>Business license or permit</li>
+                                    <li>Proof of ownership or rental agreement</li>
+                                    <li>ID of the space owner/manager</li>
+                                    <li>Insurance certificate (if applicable)</li>
+                                    <li>Recent photos of the space</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expenses FAQs -->
+                    <div class="tab-content hidden" id="expenses-tab">
+                        <div class="faq-item flex flex-col gap-4 bg-[#f8fcfa] px-4 py-3 border-b border-[#cde9df] cursor-pointer">
+                            <div class="flex items-center gap-4" onclick="toggleFAQ(this)">
+                                <div class="text-[#0c1c17] flex items-center justify-center rounded-lg bg-[#e6f4ef] shrink-0 size-12" data-icon="Question" data-size="24px" data-weight="regular">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex flex-col justify-center flex-1">
+                                    <p class="text-[#0c1c17] text-base font-medium leading-normal">How do I track my expenses?</p>
+                                    <p class="text-[#46a080] text-sm font-normal leading-normal">Learn how to manage your event space expenses.</p>
+                                </div>
+                                <div class="text-[#46a080] transform transition-transform duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="faq-content pl-16 pr-4">
+                                <p class="text-[#0c1c17] text-sm pb-3">To track expenses:</p>
+                                <ol class="list-decimal pl-5 text-[#0c1c17] text-sm space-y-2">
+                                    <li>Navigate to the 'Expenses' section</li>
+                                    <li>Click 'Add New Expense'</li>
+                                    <li>Select expense category and enter details</li>
+                                    <li>Upload receipts (optional but recommended)</li>
+                                    <li>Save to add to your expense reports</li>
+                                </ol>
+                                <p class="text-[#0c1c17] text-sm pt-3">You can also set up recurring expenses for regular payments.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reports FAQs -->
+                    <div class="tab-content hidden" id="reports-tab">
+                        <div class="faq-item flex flex-col gap-4 bg-[#f8fcfa] px-4 py-3 border-b border-[#cde9df] cursor-pointer">
+                            <div class="flex items-center gap-4" onclick="toggleFAQ(this)">
+                                <div class="text-[#0c1c17] flex items-center justify-center rounded-lg bg-[#e6f4ef] shrink-0 size-12" data-icon="Question" data-size="24px" data-weight="regular">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex flex-col justify-center flex-1">
+                                    <p class="text-[#0c1c17] text-base font-medium leading-normal">How do I generate financial reports?</p>
+                                    <p class="text-[#46a080] text-sm font-normal leading-normal">Create detailed reports for your event space.</p>
+                                </div>
+                                <div class="text-[#46a080] transform transition-transform duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="faq-content pl-16 pr-4">
+                                <p class="text-[#0c1c17] text-sm pb-3">Generating reports is easy:</p>
+                                <ol class="list-decimal pl-5 text-[#0c1c17] text-sm space-y-2">
+                                    <li>Go to the 'Reports' section</li>
+                                    <li>Select report type (Financial, Booking, etc.)</li>
+                                    <li>Set date range and other filters</li>
+                                    <li>Click 'Generate Report'</li>
+                                    <li>Download as PDF, Excel, or view online</li>
+                                </ol>
+                                <p class="text-[#0c1c17] text-sm pt-3">You can also schedule automatic reports to be emailed to you.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- General FAQs -->
+                    <div class="tab-content hidden" id="general-tab">
+                        <div class="faq-item flex flex-col gap-4 bg-[#f8fcfa] px-4 py-3 border-b border-[#cde9df] cursor-pointer">
+                            <div class="flex items-center gap-4" onclick="toggleFAQ(this)">
+                                <div class="text-[#0c1c17] flex items-center justify-center rounded-lg bg-[#e6f4ef] shrink-0 size-12" data-icon="Question" data-size="24px" data-weight="regular">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex flex-col justify-center flex-1">
+                                    <p class="text-[#0c1c17] text-base font-medium leading-normal">How do I contact support?</p>
+                                    <p class="text-[#46a080] text-sm font-normal leading-normal">Get help from our support team.</p>
+                                </div>
+                                <div class="text-[#46a080] transform transition-transform duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80a8,8,0,0,1,11.32-11.32L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="faq-content pl-16 pr-4">
+                                <p class="text-[#0c1c17] text-sm pb-3">You can contact our support team:</p>
+                                <ul class="list-disc pl-5 text-[#0c1c17] text-sm space-y-2">
+                                    <li>Email: support@eventspace.com</li>
+                                    <li>Phone: +1 (800) 123-4567</li>
+                                    <li>Live chat (available in your dashboard)</li>
+                                    <li>Help center (available 24/7)</li>
+                                </ul>
+                                <p class="text-[#0c1c17] text-sm pt-3">Average response time is under 2 hours during business hours.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutorials Section -->
+                    <h2 class="text-[#0c1c17] text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Tutorials</h2>
+
+                    <!-- Tutorial 1 -->
+                    <div class="p-4">
+                        <div class="flex items-stretch justify-between gap-4 rounded-xl hover:bg-[#e6f4ef] transition-colors duration-200 cursor-pointer" onclick="openTutorialModal('Getting Started with EventSpace', 'https://www.youtube.com/embed/example1')">
+                            <div class="flex flex-col gap-1 flex-[2_2_0px]">
+                                <p class="text-[#46a080] text-sm font-normal leading-normal">Tutorial</p>
+                                <p class="text-[#0c1c17] text-base font-bold leading-tight">Getting Started with EventSpace</p>
+                                <p class="text-[#46a080] text-sm font-normal leading-normal">A step-by-step guide to help you get started with EventSpace.</p>
+                            </div>
+                            <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex-1 relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAIEe8I0Q-M20cHZ8bQlO4bAUA7hYDrWo6M9MWNfovMRCYppDYW12EnsaYtYTXq-ZFXN7TFOHY_hbj3GcYcv4SGOmi0pmAVN207I5L_OtHz3voFm00lyufH_vW_kj3tPXNB_TOBPV6BtdW036F9dGya1ZhQqCXpGo0z4uE9He9ERJ5eveZ5iuJgBjpkhVtIwMOVF3agi7rFiZKFkQ95MRw3AIcDIzOtoiQVP15BR4GaDf7qOkOKqFSiVjv5QWpp5cb8i5Dr36sGmW7n");'>
+                                <div class="video-play-button">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#019863" viewBox="0 0 256 256">
+                                        <path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutorial 2 -->
+                    <div class="p-4">
+                        <div class="flex items-stretch justify-between gap-4 rounded-xl hover:bg-[#e6f4ef] transition-colors duration-200 cursor-pointer" onclick="openTutorialModal('Managing Your Event Space', 'https://www.youtube.com/embed/example2')">
+                            <div class="flex flex-col gap-1 flex-[2_2_0px]">
+                                <p class="text-[#46a080] text-sm font-normal leading-normal">Tutorial</p>
+                                <p class="text-[#0c1c17] text-base font-bold leading-tight">Managing Your Event Space</p>
+                                <p class="text-[#46a080] text-sm font-normal leading-normal">Learn how to effectively manage your event space using our platform.</p>
+                            </div>
+                            <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex-1 relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCiv3z7MuEqmUSiqhdRhzfof5mXmyK398QmsyfcDgtPiVUQ8ZPSLDNLmfZZa8bIMHDRkbkadS8cX3XVzWZOKQ33kwupI9eDfr5Exo4qrhJpmggQiQl8bAvIfQAbWCYlXfaF5Od72MKeKHyADACMEZ-ROwhqd7QveK2mRixBvB0cM8Sl5MLiKkKv2PApWNDztaL1x4ZT8ZKdX4LIPuOeCFKpGOv2C37XQWqf7YEveh9Qq8BNNqETktha92RUO0FKjw-h4wDfYoldmege");'>
+                                <div class="video-play-button">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#019863" viewBox="0 0 256 256">
+                                        <path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutorial 3 -->
+                    <div class="p-4">
+                        <div class="flex items-stretch justify-between gap-4 rounded-xl hover:bg-[#e6f4ef] transition-colors duration-200 cursor-pointer" onclick="openTutorialModal('Generating Reports', 'https://www.youtube.com/embed/example3')">
+                            <div class="flex flex-col gap-1 flex-[2_2_0px]">
+                                <p class="text-[#46a080] text-sm font-normal leading-normal">Tutorial</p>
+                                <p class="text-[#0c1c17] text-base font-bold leading-tight">Generating Reports</p>
+                                <p class="text-[#46a080] text-sm font-normal leading-normal">Learn how to generate detailed reports for your event space.</p>
+                            </div>
+                            <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex-1 relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBeBSZ3bBDNsAXygpB7BGZ2pFvL6HU7YZMO6Bvfe9QpJWTaajZNt5hsug1ehgwya8axjx403drfNaPSppL_hygD73cp2ycwIeQGcdMJ11-E5mC2jB-vnGCvsFgmmMsRFq1LWeEkAWdM9URwsKfi8k0z_IeM3cgqTGxk859XjftaGdaKCc5MiTHgnla6TI3OxWJKKWdGzELTo2rP5FvHQz6kVuyJcJInQe_g9JXEnC27l2JGnSvRK0KU27gpRGrC4xV-TDFvYAz1ZCtr");'>
+                                <div class="video-play-button">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#019863" viewBox="0 0 256 256">
+                                        <path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div id="tutorialModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" class="text-[#0c1c17] text-xl font-bold mb-4"></h2>
+            <div class="aspect-video w-full bg-black">
+                <iframe id="videoFrame" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab-link').forEach(tab => {
+            tab.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab-link').forEach(t => {
+                    t.classList.remove('tab-active');
+                    t.classList.add('text-[#46a080]');
+                    t.querySelector('p').classList.add('text-[#46a080]');
+                    t.querySelector('p').classList.remove('text-[#0c1c17]');
+                    t.style.borderBottomColor = 'transparent';
+                });
+
+                // Add active class to clicked tab
+                this.classList.add('tab-active');
+                this.classList.remove('text-[#46a080]');
+                this.querySelector('p').classList.remove('text-[#46a080]');
+                this.querySelector('p').classList.add('text-[#0c1c17]');
+                this.style.borderBottomColor = '#019863';
+
+                // Hide all tab contents
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+
+                // Show selected tab content
+                const tabId = this.getAttribute('data-tab') + '-tab';
+                document.getElementById(tabId).classList.remove('hidden');
+            });
+        });
+
+        // FAQ toggle functionality
+        function toggleFAQ(element) {
+            const faqItem = element.closest('.faq-item');
+            const content = faqItem.querySelector('.faq-content');
+            const icon = faqItem.querySelector('svg');
+
+            // Toggle content
+            content.classList.toggle('show');
+
+            // Rotate icon
+            if (content.classList.contains('show')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Tutorial modal functionality
+        function openTutorialModal(title, videoUrl) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('videoFrame').src = videoUrl;
+            document.getElementById('tutorialModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('tutorialModal').style.display = 'none';
+            document.getElementById('videoFrame').src = '';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target === document.getElementById('tutorialModal')) {
+                closeModal();
+            }
+        }
+
+        // Initialize first tab as active
+        document.querySelector('.tab-link').click();
+    </script>
+</body>
+
+</html>

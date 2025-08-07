@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&family=Manrope:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;900">
+    <title>Login || TAWFEER</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        body {
+            font-family: Manrope, "Noto Sans", sans-serif;
+        }
+        
+        .form-input:focus {
+            box-shadow: 0 0 0 2px rgba(1, 152, 99, 0.2);
+        }
+        
+        .radio-option {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-[#f8fcfa] min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="flex items-center justify-between border-b border-[#e6f4ef] px-4 py-3 sm:px-10">
+        <div class="flex items-center gap-4">
+            <a href="home.html" class="flex items-center">
+                <img src="images/logo.png" alt="TAWFEER Logo" class="h-10 w-auto object-contain">
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex items-center justify-center px-4 py-8 sm:px-10">
+        <div class="w-full max-w-md bg-white rounded-xl shadow-sm p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-[#0c1c17] text-center mb-6">Create your account</h2>
+
+            <!-- User Type Selection -->
+            <div class="flex flex-wrap gap-3 mb-6">
+                <label class="radio-option flex-1 text-sm font-medium text-center rounded-xl border border-[#cde9df] px-4 py-2.5 text-[#0c1c17] cursor-pointer hover:bg-[#e6f4ef]">
+                    <input type="radio" name="userType" value="individual" class="hidden">
+                    Individual
+                </label>
+                <label class="radio-option flex-1 text-sm font-medium text-center rounded-xl border border-[#cde9df] px-4 py-2.5 text-[#0c1c17] cursor-pointer hover:bg-[#e6f4ef]">
+                    <input type="radio" name="userType" value="organization" class="hidden">
+                    Organization
+                </label>
+            </div>
+
+            <!-- Registration Form -->
+            <form id="registerForm" class="space-y-4">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-[#0c1c17] mb-1">Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required class="w-full px-4 py-3 rounded-xl bg-[#e6f4ef] focus:outline-none focus:ring-2 focus:ring-[#019863] placeholder:text-[#46a080]">
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-[#0c1c17] mb-1">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required class="w-full px-4 py-3 rounded-xl bg-[#e6f4ef] focus:outline-none focus:ring-2 focus:ring-[#019863] placeholder:text-[#46a080]">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-[#0c1c17] mb-1">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required class="w-full px-4 py-3 rounded-xl bg-[#e6f4ef] focus:outline-none focus:ring-2 focus:ring-[#019863] placeholder:text-[#46a080]">
+                </div>
+
+                <div>
+                    <label for="confirmPassword" class="block text-sm font-medium text-[#0c1c17] mb-1">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required class="w-full px-4 py-3 rounded-xl bg-[#e6f4ef] focus:outline-none focus:ring-2 focus:ring-[#019863] placeholder:text-[#46a080]">
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-[#019863] text-white font-bold rounded-xl hover:bg-[#017a4f] transition-colors">
+                    Register
+                </button>
+
+                <div class="text-center pt-2">
+                    <p class="text-sm text-[#46a080]">
+                        Already have an account?
+                        <a href="login.html" class="font-medium hover:underline">Sign in</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle radio button selection
+            const radioOptions = document.querySelectorAll('.radio-option');
+            radioOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    radioOptions.forEach(opt => {
+                        opt.classList.remove('border-[3px]', 'border-[#019863]', 'bg-[#e6f4ef]');
+                    });
+
+                    // Add active class to selected option
+                    this.classList.add('border-[3px]', 'border-[#019863]', 'bg-[#e6f4ef]');
+
+                    // Check the radio input
+                    const radioInput = this.querySelector('input[type="radio"]');
+                    radioInput.checked = true;
+                });
+            });
+
+            // Form submission
+            const registerForm = document.getElementById('registerForm');
+            if (registerForm) {
+                registerForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+                    const confirmPassword = document.getElementById('confirmPassword').value;
+                    const userType = document.querySelector('input[name="userType"]:checked') ? .value;
+
+                    // Validation
+                    if (!name || !email || !password || !confirmPassword || !userType) {
+                        alert('Please fill in all fields');
+                        return;
+                    }
+
+                    if (password !== confirmPassword) {
+                        alert('Passwords do not match');
+                        return;
+                    }
+
+                    if (password.length < 8) {
+                        alert('Password must be at least 8 characters');
+                        return;
+                    }
+
+                    // Here you would typically send the data to your server
+                    console.log('Registration data:', {
+                        userType,
+                        name,
+                        email,
+                        password
+                    });
+
+                    // Simulate successful registration
+                    alert('Registration successful! Redirecting...');
+                    // window.location.href = '/dashboard'; // Redirect after registration
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
